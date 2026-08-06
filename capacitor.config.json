@@ -3,23 +3,10 @@
   "appName": "Fitly",
   "webDir": "www",
   "server": {
-    "androidScheme": "https",
     "iosScheme": "capacitor"
   },
   "ios": {
     "contentInset": "automatic",
-    "preferredContentMode": "mobile",
     "backgroundColor": "#f6f1ea"
-  },
-  "plugins": {
-    "SplashScreen": {
-      "launchShowDuration": 800,
-      "backgroundColor": "#f6f1ea",
-      "showSpinner": false
-    },
-    "StatusBar": {
-      "style": "DARK",
-      "backgroundColor": "#f6f1ea"
-    }
   }
 }
