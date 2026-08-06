@@ -1,0 +1,11 @@
+node_modules/
+dist/
+tools/
+.DS_Store
+*.log
+ios/App/Pods/
+ios/App/App/public/
+.idea/
+.vscode/
+*.ipa
+DerivedData/

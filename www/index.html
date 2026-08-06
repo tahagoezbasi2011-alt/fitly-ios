@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#f6f1ea" />
+  <meta name="color-scheme" content="light" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Fitly" />
+  <meta name="description" content="Fitly – deine persönliche Fitness- und Gesundheits-App (privat, offline-fähig)." />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Fitly – Persönliche Fitness</title>
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <nav class="bottom-nav hidden" id="bottom-nav" aria-label="Hauptnavigation">
+    <button type="button" class="nav-btn active" data-nav="home"><span class="ico">🏠</span>Heute</button>
+    <button type="button" class="nav-btn" data-nav="progress"><span class="ico">📊</span>Fortschritt</button>
+    <button type="button" class="nav-btn" data-nav="training"><span class="ico">🏋️</span>Training</button>
+    <button type="button" class="nav-btn" data-nav="challenges"><span class="ico">🔥</span>Challenges</button>
+    <button type="button" class="nav-btn" data-nav="profile"><span class="ico">👤</span>Profil</button>
+  </nav>
+
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="celebrate" id="celebrate" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

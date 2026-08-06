@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f1ea" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Fitly" />
+  <title>Fitly installieren – iPhone</title>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#f6f1ea; --card:#fff; --text:#1c1917; --soft:#6b6560; --brown:#3d2b1f; --green:#2f6b4f; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: max(24px, env(safe-area-inset-top)) 20px 40px;
+    }
+    .logo {
+      width: 72px; height: 72px; border-radius: 18px;
+      background: var(--brown); display: grid; place-items: center;
+      font-size: 2rem; margin: 0 auto 16px;
+      box-shadow: 0 8px 24px rgba(28,25,23,.12);
+    }
+    h1 { text-align: center; font-size: 1.7rem; letter-spacing: -.03em; margin-bottom: 8px; }
+    .lead { text-align: center; color: var(--soft); line-height: 1.45; margin-bottom: 24px; }
+    .card {
+      background: var(--card); border-radius: 20px; padding: 18px;
+      border: 1px solid rgba(28,25,23,.08); margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(28,25,23,.05);
+    }
+    .step { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; margin-bottom: 16px; }
+    .step:last-child { margin-bottom: 0; }
+    .num {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--brown); color: #fff;
+      display: grid; place-items: center; font-weight: 700; flex-shrink: 0;
+    }
+    .step strong { display: block; margin-bottom: 2px; }
+    .step span { color: var(--soft); font-size: .92rem; line-height: 1.4; }
+    .btn {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      background: var(--brown); color: #fff; font-weight: 700; font-size: 1.05rem;
+      padding: 16px; border-radius: 999px; margin: 8px 0 12px; border: none; cursor: pointer;
+    }
+    .btn.sec { background: #ebe4da; color: var(--text); }
+    .ok {
+      display: none; background: #e5f2ea; color: var(--green); border-radius: 16px;
+      padding: 14px; text-align: center; font-weight: 700; margin-bottom: 14px;
+    }
+    .ok.show { display: block; }
+    .hint { font-size: .85rem; color: var(--soft); text-align: center; line-height: 1.45; }
+    .qr { display: block; width: min(220px, 70vw); margin: 8px auto 0; border-radius: 12px; }
+    .share-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #e8f0fe; color: #1a73e8; border-radius: 8px; padding: 2px 8px;
+      font-weight: 700; font-size: .85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo">🌿</div>
+  <h1>Fitly installieren</h1>
+  <p class="lead">In 30 Sekunden als App auf deinem iPhone – mit Icon auf dem Home-Bildschirm.</p>
+
+  <div class="ok" id="installed">✓ Fitly läuft bereits als installierte App</div>
+
+  <a class="btn" id="open-app" href="/">App öffnen</a>
+
+  <div class="card" id="ios-steps">
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <strong>In Safari öffnen</strong>
+        <span>Falls du Chrome nutzt: Link in Safari kopieren und dort öffnen.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <strong>Teilen-Button tippen</strong>
+        <span>Unten in der Mitte: Quadrat mit Pfeil nach oben <span class="share-icon">□↑</span></span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <strong>„Zum Home-Bildschirm“</strong>
+        <span>Nach unten scrollen, antippen, dann „Hinzufügen“.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">4</div>
+      <div>
+        <strong>Fitly-Icon starten</strong>
+        <span>Die App öffnet sich im Vollbild – wie aus dem App Store.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <strong style="display:block;text-align:center;margin-bottom:8px">Direkt-Link</strong>
+    <p class="hint" id="url-line" style="word-break:break-all;font-weight:600;color:var(--text)"></p>
+    <button class="btn sec" type="button" id="copy-btn">Link kopieren</button>
+    <img class="qr" src="icons/install-qr.png" alt="QR-Code zu Fitly" width="220" height="220" />
+    <p class="hint" style="margin-top:10px">Mit der iPhone-Kamera scannen → in Safari öffnen → installieren.</p>
+  </div>
+
+  <p class="hint" style="margin-top:18px">
+    Kein App Store nötig. Deine Daten bleiben nur auf deinem iPhone.
+  </p>
+
+  <script>
+    const LIVE = location.origin;
+    document.getElementById('url-line').textContent = LIVE;
+    document.getElementById('open-app').href = LIVE + '/';
+
+    const standalone = window.navigator.standalone === true
+      || window.matchMedia('(display-mode: standalone)').matches;
+    if (standalone) {
+      document.getElementById('installed').classList.add('show');
+      document.getElementById('ios-steps').style.opacity = '0.45';
+    }
+
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(LIVE);
+        document.getElementById('copy-btn').textContent = 'Kopiert ✓';
+      } catch {
+        prompt('Link kopieren:', LIVE);
+      }
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

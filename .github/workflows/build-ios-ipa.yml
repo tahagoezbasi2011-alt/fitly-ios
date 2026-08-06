@@ -1,0 +1,76 @@
+name: Build iOS IPA (Sideloadly)
+
+# Unsigned IPA for Sideloadly (re-sign with free Apple ID on Windows).
+# Capacitor 8 uses SPM + .xcodeproj (not CocoaPods).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  ipa:
+    runs-on: macos-14
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install deps + Capacitor sync
+        run: |
+          npm install
+          npx cap sync ios
+
+      - name: Resolve Xcode package dependencies
+        run: |
+          cd ios/App
+          xcodebuild -resolvePackageDependencies -project App.xcodeproj -scheme App
+
+      - name: xcodebuild unsigned Release
+        run: |
+          mkdir -p dist/DerivedData
+          cd ios/App
+          xcodebuild \
+            -project App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath ../../dist/DerivedData \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            DEVELOPMENT_TEAM="" \
+            build
+
+      - name: Pack IPA
+        run: |
+          set -euo pipefail
+          APP=$(find dist/DerivedData/Build/Products -name '*.app' -type d | head -n 1)
+          echo "APP=$APP"
+          test -n "$APP"
+          rm -rf dist/PayloadStage dist/out
+          mkdir -p dist/PayloadStage/Payload dist/out
+          cp -R "$APP" dist/PayloadStage/Payload/
+          # Sideloadly-friendly name
+          (cd dist/PayloadStage && zip -r -y ../out/Fitly-sideload.ipa Payload)
+          ls -lh dist/out/Fitly-sideload.ipa
+          # quick sanity
+          unzip -l dist/out/Fitly-sideload.ipa | head -n 30
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fitly-sideload-ipa
+          path: dist/out/Fitly-sideload.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload release asset (optional tag)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/out/Fitly-sideload.ipa
